@@ -1,0 +1,15 @@
+<h1>Author Details</h1>
+
+{% if author is not null %}
+    <p><strong>Name:</strong> {{ author.username }}</p>
+    <p><strong>Email:</strong> {{ author.email }}</p>
+    <p><strong>Number of Books:</strong> {{ author.nb_books }}</p>
+    <p><strong>Picture:</strong><br>
+        <img src="{{ author.picture }}" alt="{{ author.username }}" width="150">
+    </p>
+{% else %}
+    <h3>Author not found!</h3>
+{% endif %}
+
+<br>
+<a href="{{ path('list_author', {var: 'test'}) }}">← Back to list</a>

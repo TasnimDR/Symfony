@@ -1,0 +1,32 @@
+<h1>List Of Books</h1>
+<table border="1">
+    <tr>
+        <td>Id</td>
+        <td>Title</td>
+        <td>Date</td>
+        <td>Published</td>
+        <td>Author</td>
+        <td>Actions</td>
+    </tr>
+
+    {% for book in tabBooks %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.publishedAt|date }}</td>
+            <td>{{ book.published }}</td>
+            <td>{{ book.author }}</td>
+            <td> <a href="{{ path('updateBook', {id: book.id}) }}">Update</a>
+                <a href="{{ path('remove_book', {id: book.id}) }}"
+                   onclick="return confirm('Are you sure you want to delete this author?');">
+                    Delete
+                </a>
+                <a href="{{ path('show_book', {'id': book.id}) }}">Show</a>
+
+
+
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+<a href="{{ path('add_book') }}">+ add new book</a>

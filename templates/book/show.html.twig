@@ -1,0 +1,22 @@
+{# templates/book/show.html.twig #}
+
+<h1>Book Details</h1>
+
+<p><strong>Title:</strong> {{ book.title }}</p>
+<p><strong>Year:</strong> {{ book.publishedAt|date  }}</p>
+<p><strong>Description:</strong> {{ book.published }}</p>
+
+<h2>Author</h2>
+{% if authors %}
+
+    <p><strong>Name:</strong> {{ authors.username }}</p>
+    <p><strong>Email:</strong> {{ authors.email }}</p>
+    <p><strong>Number of Books:</strong> {{ authors.books|length }}</p>
+
+{% else %}
+    <p>No author assigned to this book.</p>
+{% endif %}
+
+<a href="{{ path('list_book') }}">Back to book list</a>
+
+
